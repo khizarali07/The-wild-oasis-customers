@@ -1,4 +1,30 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# The Wild Oasis - A Forest Retreat Booking Application
+
+Welcome to **The Wild Oasis**, a modern and intuitive web application for booking your perfect forest retreat. This project is built with Next.js and leverages a range of modern technologies to provide a seamless user experience.
+
+## Project Overview
+
+The Wild Oasis is a fictional booking application where users can browse through a variety of cabins, check their availability, and make reservations. Authenticated users can also manage their bookings and update their personal information.
+
+## Features
+
+- **User Authentication**: Secure sign-in and sign-out functionality using Next-Auth.
+- **Cabin Showcase**: A beautiful gallery of cabins with detailed descriptions, pricing, and images.
+- **Dynamic Filtering**: Filter cabins based on your preferences.
+- **Reservation System**: An easy-to-use booking system with a date selector to check for availability.
+- **User Dashboard**: A personalized dashboard for users to view and manage their reservations.
+- **Profile Management**: Users can update their profile information.
+
+## Tech Stack
+
+This project is built with a modern tech stack, including:
+
+- **Framework**: [Next.js](https://nextjs.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Authentication**: [Next-Auth](https://next-auth.js.org/)
+- **Database**: [Supabase](https://supabase.io/)
+- **Date Management**: `date-fns` and `react-day-picker`
+- **Icons**: [Heroicons](https://heroicons.com/)
 
 ## Getting Started
 
@@ -15,10 +41,6 @@ bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
 ## Learn More
 
