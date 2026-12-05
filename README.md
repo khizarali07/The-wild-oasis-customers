@@ -15,6 +15,6 @@ Next.js prints the local URL. Run `npm run build` for a production build and `np
 
 ## Configuration
 
-Set `SUPABASE_URL` and `SUPABASE_KEY` to the project's URL and public client key. Google sign-in also uses `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`. Add the values to `.env.local` for local development and configure them in the deployment environment. Do not put a service-role key in the browser app.
+Set `SUPABASE_URL` and `SUPABASE_KEY` for the server-side Supabase client. `SUPABASE_KEY` must be a server-only secret key; this app uses it from server components and server actions, so never expose it through a `NEXT_PUBLIC_` variable or browser code. Add `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `AUTH_GOOGLE_ID`, and `AUTH_GOOGLE_SECRET` for NextAuth and Google sign-in. Store these values in `.env.local` for local development and in the Vercel project settings for deployment.
 
 The app expects the `cabins`, `guests`, `bookings`, and `settings` tables. Database access and storage must be configured before booking flows can work.
