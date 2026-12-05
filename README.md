@@ -1,58 +1,20 @@
-# The Wild Oasis - A Forest Retreat Booking Application
+# The Wild Oasis Customer App
 
-Welcome to **The Wild Oasis**, a modern and intuitive web application for booking your perfect forest retreat. This project is built with Next.js and leverages a range of modern technologies to provide a seamless user experience.
+The customer app lets guests browse cabins, choose dates, create bookings, and manage their account. It uses Supabase for cabins, guests, bookings, and settings. Point it at the same Supabase project used by the employee dashboard so both apps read and update shared records.
 
-## Project Overview
+## Run locally
 
-The Wild Oasis is a fictional booking application where users can browse through a variety of cabins, check their availability, and make reservations. Authenticated users can also manage their bookings and update their personal information.
-
-## Features
-
-- **User Authentication**: Secure sign-in and sign-out functionality using Next-Auth.
-- **Cabin Showcase**: A beautiful gallery of cabins with detailed descriptions, pricing, and images.
-- **Dynamic Filtering**: Filter cabins based on your preferences.
-- **Reservation System**: An easy-to-use booking system with a date selector to check for availability.
-- **User Dashboard**: A personalized dashboard for users to view and manage their reservations.
-- **Profile Management**: Users can update their profile information.
-
-## Tech Stack
-
-This project is built with a modern tech stack, including:
-
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Authentication**: [Next-Auth](https://next-auth.js.org/)
-- **Database**: [Supabase](https://supabase.io/)
-- **Date Management**: `date-fns` and `react-day-picker`
-- **Icons**: [Heroicons](https://heroicons.com/)
-
-## Getting Started
-
-First, run the development server:
+Use Node.js 20 or newer.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js prints the local URL. Run `npm run build` for a production build and `npm start` to serve it.
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+Set `SUPABASE_URL` and `SUPABASE_KEY` to the project's URL and public client key. Google sign-in also uses `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET`. Add the values to `.env.local` for local development and configure them in the deployment environment. Do not put a service-role key in the browser app.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The app expects the `cabins`, `guests`, `bookings`, and `settings` tables. Database access and storage must be configured before booking flows can work.

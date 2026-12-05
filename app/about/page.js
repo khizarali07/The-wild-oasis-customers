@@ -3,6 +3,8 @@ import image1 from "@/public/about-1.jpg";
 import image2 from "@/public/about-2.jpg";
 import { getCabins } from "../_lib/data-service";
 
+export const dynamic = "force-dynamic";
+
 export const revalidate = 86400;
 
 export const metadata = {
