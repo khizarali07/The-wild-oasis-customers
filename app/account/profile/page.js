@@ -1,7 +1,8 @@
 import SelectCountry from "@/app/_components/SelectCountry";
 import UpdateProfileForm from "@/app/_components/UpdateProfileForm";
 import { auth } from "@/app/_lib/auth";
-import { getGuest } from "@/app/_lib/data-service";
+import { createGuest, getGuest } from "@/app/_lib/data-service";
+import { redirect } from "next/navigation";
 
 export const metadata = {
   title: "Update profile",
@@ -9,7 +10,18 @@ export const metadata = {
 
 export default async function Page() {
   const session = await auth();
-  const guest = await getGuest(session.user.email);
+  if (!session?.user?.email) redirect("/login");
+
+  let guest = await getGuest(session.user.email);
+  if (!guest) {
+    await createGuest({
+      email: session.user.email,
+      fullName: session.user.name ?? session.user.email,
+    });
+    guest = await getGuest(session.user.email);
+  }
+
+  if (!guest) throw new Error("Your guest profile could not be created");
 
   return (
     <div>

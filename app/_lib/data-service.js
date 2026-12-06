@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { eachDayOfInterval } from "date-fns";
+import countriesData from "world-countries";
 import { supabase } from "./supabase";
 
 /////////////
@@ -60,9 +61,13 @@ export async function getGuest(email) {
     .from("guests")
     .select("*")
     .eq("email", email)
-    .single();
+    .maybeSingle();
 
-  // No error here! We handle the possibility of no guest in the sign in callback
+  if (error) {
+    console.error("Guest could not be loaded:", error);
+    throw new Error("Guest could not be loaded");
+  }
+
   return data;
 }
 
@@ -143,15 +148,9 @@ export async function getSettings() {
 }
 
 export async function getCountries() {
-  try {
-    const res = await fetch(
-      "https://restcountries.com/v2/all?fields=name,flag"
-    );
-    const countries = await res.json();
-    return countries;
-  } catch {
-    throw new Error("Could not fetch countries");
-  }
+  return countriesData
+    .map((country) => ({ name: country.name.common, flag: country.flag }))
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 /////////////
